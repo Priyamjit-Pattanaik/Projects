@@ -1,0 +1,42 @@
+alphabet=['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j', 'k', 'l', 'm', 'n', 'o', 'p', 'q', 'r', 's', 't', 'u', 'v', 'w', 'x', 'y', 'z']
+
+
+INPUT=(input("Do you want to encode or decode: ").lower())
+
+
+
+
+
+
+
+
+
+def ceaser():
+    if INPUT=="encode":
+        Message=input("Whats your message")
+        shift_no=int(input("how many places do you want to move"))
+        def encrypt(Message,shift_no):
+            cipher=""
+            for letter in Message:
+                shifted_position=alphabet.index(letter)+shift_no
+                shifted_position%=len(alphabet)
+                cipher+=alphabet[shifted_position]
+            print(cipher)
+        encrypt(Message,shift_no)
+        
+    elif INPUT=="decode":
+        encrypted_msg=input("Whats your message")
+        decrypt_shift=int(input("how many places do you want to move"))
+        def decrypt(encrypted_msg,decrypt_shift):
+            decypher=""
+            for word in encrypted_msg:
+                back_shift=alphabet.index(word)-decrypt_shift
+                back_shift%=len(alphabet)
+                decypher+=alphabet[back_shift]
+            print(decypher)
+        decrypt(encrypted_msg,decrypt_shift)
+        
+    else:
+        print("wrong input")
+
+ceaser()

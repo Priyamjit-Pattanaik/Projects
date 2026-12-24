@@ -1,0 +1,13 @@
+
+bid={}
+new_bid="yes"
+while new_bid=="yes":
+    price=int(input("How much would you like to bid?:"))
+    name=input("whats your name?:  ")
+    bid[name]=price
+    new_bid=input("Are there any new bidders?:")
+    print("\n"*100)
+if new_bid=="no":
+    print(f"{max(bid,key=bid.get)} had the highest bid with ${bid[max(bid,key=bid.get)]}")
+
+

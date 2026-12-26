@@ -1,0 +1,23 @@
+def add(n1,n2):
+    return n1+n2
+def multiply(n1,n2):
+    return n1*n2
+def substract(n1,n2):
+    return n1-n2
+def divide(n1,n2):
+    return n1/n2
+
+calculation={"+":add,"-":substract,"*":multiply,"/":divide}
+do_you_want_continue="y".lower()
+value=0
+n01=float(input("Whats your first number?: "))
+
+
+while do_you_want_continue=="y":
+        
+        operation=input("What do operator do you want to use?:  ")
+        n02=float(input("Whats your second number?: "))
+        print(calculation[operation](n01,n02))
+        value=value+calculation[operation](n01,n02)
+        do_you_want_continue=input("do you want to continue with your numb y/n: ").lower()
+        n01=value
